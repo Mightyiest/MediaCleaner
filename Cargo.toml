@@ -1,0 +1,20 @@
+[package]
+name = "clean-me"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight portable C2PA and metadata stripper for AI videos and images"
+
+[[bin]]
+name = "MediaCleaner"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts"] }
+rfd = { version = "0.15", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
